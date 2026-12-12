@@ -1,0 +1,50 @@
+name: Test PostgreSQL Image
+
+# Builds the image for every published architecture on its native runner and
+# runs the smoke test, without pushing anything.
+on:
+  pull_request:
+    paths:
+      - postgres/**
+      - scripts/smoke-test.sh
+      - .github/workflows/**
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: test-postgres-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ${{ matrix.runner }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - platform: linux/amd64
+            runner: ubuntu-24.04
+          - platform: linux/arm64
+            runner: ubuntu-24.04-arm
+    steps:
+      - name: Check out code
+        uses: actions/checkout@v7
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v4
+
+      - name: Build image
+        uses: docker/build-push-action@v7
+        with:
+          context: ./postgres
+          file: ./postgres/Dockerfile
+          platforms: ${{ matrix.platform }}
+          tags: postgres-pgvector-postgis:test
+          load: true
+          # Reuse the publish workflow's cache without writing to it.
+          cache-from: type=gha,scope=${{ matrix.platform }}
+
+      - name: Smoke test
+        run: scripts/smoke-test.sh postgres-pgvector-postgis:test
