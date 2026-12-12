@@ -1,12 +1,16 @@
 # Component versions. Each bump is a one-line change here (pg_search also
 # needs its per-architecture checksums updated below).
 #
-# PG_MAJOR/PG_MINOR/DEBIAN_RELEASE select the official postgres base image tag.
+# PG_MAJOR/PG_MINOR/DEBIAN_RELEASE select the official postgres base image tag,
+# and PG_IMAGE_DIGEST pins that tag's multi-arch index so rebuilds are
+# reproducible. Update the digest whenever the tag changes:
+#   docker buildx imagetools inspect postgres:${PG_MAJOR}.${PG_MINOR}-${DEBIAN_RELEASE}
 ARG PG_MAJOR=19
 ARG PG_MINOR=0
 ARG DEBIAN_RELEASE=trixie
+ARG PG_IMAGE_DIGEST=sha256:4ea94de574c17f0372722806c949757050fbb1cd7648410fe45d6bba275cc00e
 
-FROM postgres:${PG_MAJOR}.${PG_MINOR}-${DEBIAN_RELEASE}
+FROM postgres:${PG_MAJOR}.${PG_MINOR}-${DEBIAN_RELEASE}@${PG_IMAGE_DIGEST}
 
 # Re-import the global values above into this build stage.
 ARG PG_MAJOR

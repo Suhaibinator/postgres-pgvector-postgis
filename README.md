@@ -124,6 +124,7 @@ docker build -t postgres-pgvector-postgis .
 | `PG_MAJOR` | 19 | PostgreSQL major version |
 | `PG_MINOR` | 0 | PostgreSQL minor version (base image is `postgres:${PG_MAJOR}.${PG_MINOR}-${DEBIAN_RELEASE}`) |
 | `DEBIAN_RELEASE` | trixie | Debian release of the base image |
+| `PG_IMAGE_DIGEST` | (see Dockerfile) | Digest of the base image tag's multi-arch index; update it with the tag (`docker buildx imagetools inspect postgres:<tag>`) |
 | `PGVECTOR_VERSION` | 1.0.0 | pgvector release tag |
 | `POSTGIS_DEB_VERSION` | 3.7.0+dfsg-3.pgdg13+1 | Exact PGDG PostGIS package version |
 | `PG_SEARCH_VERSION` | 0.28.0 | ParadeDB pg_search release |
