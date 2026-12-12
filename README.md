@@ -1,6 +1,6 @@
 # PostgreSQL with pgvector, PostGIS and ParadeDB pg_search
 
-A Docker image for PostgreSQL 18 with [pgvector](https://github.com/pgvector/pgvector), [PostGIS](https://postgis.net/) and [ParadeDB `pg_search`](https://github.com/paradedb/paradedb) extensions pre-installed.
+A Docker image for PostgreSQL 19 with [pgvector](https://github.com/pgvector/pgvector), [PostGIS](https://postgis.net/) and [ParadeDB `pg_search`](https://github.com/paradedb/paradedb) extensions pre-installed.
 
 Perfect for RAG (Retrieval-Augmented Generation) applications that need vector similarity search for embeddings, BM25 full-text search, and spatial/geographic queries in one database.
 
@@ -10,10 +10,10 @@ Note: The official [postgis/postgis](https://hub.docker.com/r/postgis/postgis) D
 
 | Component | Version | Description |
 |-----------|---------|-------------|
-| PostgreSQL | 18.6 (`postgres:18.6-trixie`, Debian 13) | Base image |
-| pgvector  | 0.8.7   | Vector similarity search (built from source) |
+| PostgreSQL | 19.0 (`postgres:19.0-trixie`, Debian 13) | Base image |
+| pgvector  | 1.0.0   | Vector similarity search (built from source) |
 | PostGIS   | 3.7.0   | Spatial and geographic objects (PGDG package) |
-| pg_search | 0.26.6  | ParadeDB BM25 full-text search (prebuilt ParadeDB release package) |
+| pg_search | 0.28.0  | ParadeDB BM25 full-text search (prebuilt ParadeDB release package) |
 
 All versions are pinned with build arguments in [`postgres/Dockerfile`](postgres/Dockerfile).
 
@@ -80,7 +80,7 @@ services:
     ports:
       - "5432:5432"
     volumes:
-      # PostgreSQL 18+ images keep data in /var/lib/postgresql/18/docker;
+      # PostgreSQL 18+ images keep data in /var/lib/postgresql/<major>/docker;
       # mount the parent directory, not /var/lib/postgresql/data.
       - postgres_data:/var/lib/postgresql
 
@@ -121,17 +121,17 @@ docker build -t postgres-pgvector-postgis .
 
 | Argument | Default | Description |
 |----------|---------|-------------|
-| `PG_MAJOR` | 18 | PostgreSQL major version |
-| `PG_MINOR` | 6 | PostgreSQL minor version (base image is `postgres:${PG_MAJOR}.${PG_MINOR}-${DEBIAN_RELEASE}`) |
+| `PG_MAJOR` | 19 | PostgreSQL major version |
+| `PG_MINOR` | 0 | PostgreSQL minor version (base image is `postgres:${PG_MAJOR}.${PG_MINOR}-${DEBIAN_RELEASE}`) |
 | `DEBIAN_RELEASE` | trixie | Debian release of the base image |
-| `PGVECTOR_VERSION` | 0.8.7 | pgvector release tag |
-| `POSTGIS_DEB_VERSION` | 3.7.0+dfsg-1.pgdg13+1 | Exact PGDG PostGIS package version |
-| `PG_SEARCH_VERSION` | 0.26.6 | ParadeDB pg_search release |
+| `PGVECTOR_VERSION` | 1.0.0 | pgvector release tag |
+| `POSTGIS_DEB_VERSION` | 3.7.0+dfsg-3.pgdg13+1 | Exact PGDG PostGIS package version |
+| `PG_SEARCH_VERSION` | 0.28.0 | ParadeDB pg_search release |
 | `PG_SEARCH_SHA256_AMD64` / `PG_SEARCH_SHA256_ARM64` | (see Dockerfile) | SHA-256 of the pg_search `.deb` for each architecture |
 
 ```bash
 docker build \
-  --build-arg PGVECTOR_VERSION=0.8.6 \
+  --build-arg PGVECTOR_VERSION=0.8.7 \
   -t postgres-pgvector-postgis:custom \
   postgres/
 ```

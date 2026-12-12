@@ -2,8 +2,8 @@
 # needs its per-architecture checksums updated below).
 #
 # PG_MAJOR/PG_MINOR/DEBIAN_RELEASE select the official postgres base image tag.
-ARG PG_MAJOR=18
-ARG PG_MINOR=6
+ARG PG_MAJOR=19
+ARG PG_MINOR=0
 ARG DEBIAN_RELEASE=trixie
 
 FROM postgres:${PG_MAJOR}.${PG_MINOR}-${DEBIAN_RELEASE}
@@ -13,18 +13,18 @@ ARG PG_MAJOR
 ARG DEBIAN_RELEASE
 
 # pgvector release tag (built from source).
-ARG PGVECTOR_VERSION=0.8.7
+ARG PGVECTOR_VERSION=1.0.0
 
 # Exact PGDG Debian package version of PostGIS. The "pgdg13" suffix is tied to
 # Debian 13 (trixie). List available versions with:
 #   apt-cache madison postgresql-${PG_MAJOR}-postgis-3
-ARG POSTGIS_DEB_VERSION=3.7.0+dfsg-1.pgdg13+1
+ARG POSTGIS_DEB_VERSION=3.7.0+dfsg-3.pgdg13+1
 
 # ParadeDB pg_search release and the SHA-256 of its prebuilt .deb per
 # architecture (see the "digest" of each asset on the GitHub release).
-ARG PG_SEARCH_VERSION=0.26.6
-ARG PG_SEARCH_SHA256_AMD64=7553b976363afd7144e51585d281fee006edc17b6e83b75ce0d23921a13150a9
-ARG PG_SEARCH_SHA256_ARM64=af76ca5a1ebff0c2a9ec9c5b5b383ffc8557965f72829a4f35c72846a4ec987f
+ARG PG_SEARCH_VERSION=0.28.0
+ARG PG_SEARCH_SHA256_AMD64=a0a5b61ce47ac6f3633441954714bf5c6f7cd4456fd1faaff4ac2c683fadb7be
+ARG PG_SEARCH_SHA256_ARM64=4521055da1260626c7a6658f202aaf88087392e4870a2227a743c594cc115311
 
 LABEL maintainer="suhaib"
 LABEL description="PostgreSQL ${PG_MAJOR} with PostGIS, pgvector and ParadeDB pg_search extensions"
